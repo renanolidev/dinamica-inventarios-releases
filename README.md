@@ -24,7 +24,8 @@ Antes de executar um instalador baixado manualmente, compare seu SHA-256 com o
 arquivo `SHA256SUMS.txt` da mesma release. Os aplicativos fazem essa validação
 automaticamente antes de abrir o instalador nativo.
 
-As releases são produzidas pelo workflow do repositório privado de origem. Uma
-tag só pode ser publicada quando aponta para o `HEAD` da branch principal e os
-gates de contratos, banco, testes, cobertura, assinatura Android e instalador
-Windows terminam com sucesso.
+As releases são produzidas localmente pela máquina autorizada, nunca pelo GitHub
+Actions. O gerador exige que o código privado esteja na `main`, limpo e idêntico
+ao `origin/main`; executa gates de contratos, banco, testes e cobertura, valida a
+assinatura Android, gera os dois instaladores e só então envia os três arquivos
+finais para este repositório.
